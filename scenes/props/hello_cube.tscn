@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b8wqtc6lpgv1u"]
+
+[ext_resource type="Script" uid="uid://buxp2uje3llbr" path="res://scripts/systems/hello_cube.gd" id="1_aq4rx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n6cxo"]
+size = Vector3(0.6, 0.6, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cd0g2"]
+albedo_color = Color(0, 1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n6cxo"]
+material = SubResource("StandardMaterial3D_cd0g2")
+size = Vector3(0.6, 0.6, 0.6)
+
+[node name="HelloCube" type="StaticBody3D" unique_id=454431306]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_aq4rx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1982491075]
+shape = SubResource("BoxShape3D_n6cxo")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1657978455]
+mesh = SubResource("BoxMesh_n6cxo")
