@@ -50,3 +50,6 @@ surface_material_override/0 = SubResource("StandardMaterial3D_cem2x")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.28, -0.55)
 mesh = SubResource("CapsuleMesh_cd0g2")
 surface_material_override/0 = SubResource("StandardMaterial3D_4c6bw")
+
+[node name="HoldPoint" type="Node3D" parent="Head/Camera3D/Hands" unique_id=1703490041]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -0.62, -0.85)

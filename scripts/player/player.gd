@@ -22,16 +22,23 @@ extends CharacterBody3D
 @export var sway_roll_deg := 1.2
 @export var camera_smooth := 12.0
 
+@export_group("Duck carrying")
+@export var throw_force := 12.0
+@export var throw_up_bias := 0.2          # трохи вгору, щоб політ мав дугу
+@export var inherit_velocity := 0.5       # частка власної швидкості, що додається до кидка
+@export var drop_forward_speed := 1.5
+
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
 @onready var interaction_ray: RayCast3D = $Head/Camera3D/InteractionRay
-@onready var hands: Node3D = $Head/Camera3D/Hands
+@onready var hands: PlayerHands = $Head/Camera3D/Hands
+@onready var hold_point: Node3D = $Head/Camera3D/Hands/HoldPoint
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var bob_time := 0.0
 var _snapped_to_stairs_last_frame := false
 var _focused: Node = null
-
+var held_duck: Duck = null
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -62,7 +69,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		_try_interact()
 
 	if event.is_action_pressed("toggle_hands"):
-		hands.visible = not hands.visible
+		hands.toggle_blobs()
+		
+	if event.is_action_pressed("throw") and is_instance_valid(held_duck):
+		throw_duck()
 
 
 func _physics_process(delta: float) -> void:
@@ -137,4 +147,49 @@ func _update_focus() -> void:
 
 func _try_interact() -> void:
 	if is_instance_valid(_focused):
-		_focused.interact(self)
+		_focused.interact(self)       # кнопки, двері, нова качка...
+	elif is_instance_valid(held_duck):
+		drop_duck()                   # нікуди не дивимось: опускаємо качку
+
+func pick_up_duck(duck: Duck) -> void:
+	if is_instance_valid(held_duck):
+		return
+	held_duck = duck
+	duck.pick_up(hold_point)
+	hands.set_holding(true)
+
+
+func drop_duck() -> void:
+	if not is_instance_valid(held_duck):
+		return
+	var forward := -camera.global_transform.basis.z
+	_release_duck(forward * drop_forward_speed + velocity * 0.5, false)
+
+
+func throw_duck() -> void:
+	if not is_instance_valid(held_duck):
+		return
+	var dir := (-camera.global_transform.basis.z + Vector3.UP * throw_up_bias).normalized()
+	_release_duck(dir * throw_force + velocity * inherit_velocity, true)
+	hands.play_throw()
+
+
+func _release_duck(launch_velocity: Vector3, is_throw: bool) -> void:
+	var duck := held_duck
+	held_duck = null
+	duck.global_position = _safe_release_position()
+	duck.release(launch_velocity, is_throw)
+	hands.set_holding(false)
+
+
+# Якщо між камерою і руками стіна або підлога, качку ставимо перед нею, а не всередину
+func _safe_release_position() -> Vector3:
+	var from := camera.global_position
+	var to := hold_point.global_position
+	var query := PhysicsRayQueryParameters3D.create(from, to, 1)   # маска: World
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		return to
+	var hit_pos: Vector3 = hit["position"]
+	var hit_normal: Vector3 = hit["normal"]
+	return hit_pos + hit_normal * 0.35
