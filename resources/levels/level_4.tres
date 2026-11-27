@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DeliveryLevelData" format=3 uid="uid://ck4u6r0cp5nv8"]
+
+[ext_resource type="Script" uid="uid://d1g6gs2mvlndn" path="res://scripts/systems/delivery_level_data.gd" id="1_uljcx"]
+
+[resource]
+script = ExtResource("1_uljcx")
+traffic_density = 0.8
+briefing = "Rain! Puddles distract the duck, and the cars have their headlights on."
+vehicle_headlights = true
+weather = "rain"
+puddle_group = "level_4"
+level_id = "level_4"
+level_name = "RAINY DAY"
+description = "Rain and puddles, time pressure."
+destination_id = "BEAK_12"
+time_for_1_point = 210.0

@@ -51,7 +51,4 @@ max_distance = 15.0
 [node name="Steps" type="AudioStreamPlayer3D" parent="DuckAudio" unique_id=1294366577]
 max_distance = 15.0
 
-[node name="DebugLabel" type="Label3D" parent="." unique_id=1646007781]
-pixel_size = 0.004
-billboard = 1
-no_depth_test = true
+

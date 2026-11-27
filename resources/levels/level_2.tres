@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DeliveryLevelData" format=3 uid="uid://c02tytrewsue2"]
+
+[ext_resource type="Script" uid="uid://d1g6gs2mvlndn" path="res://scripts/systems/delivery_level_data.gd" id="1_ia1ul"]
+
+[resource]
+script = ExtResource("1_ia1ul")
+traffic_density = 1.0
+briefing = "Beak St. is busy. Press the crossing button [E] and wait for WALK."
+rain_intensity = 0.0
+level_id = "level_2"
+level_name = "WHY DID THE DUCK CROSS THE ROAD?"
+description = "Cross the Beak St. highway with the duck."
+destination_id = "BEAK_124"
+time_for_2_points = 180.0
+time_for_1_point = 360.0

@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3]
+
+[sub_resource type="BoxMesh" id="SleeveMesh"]
+size = Vector3(0.2, 0.12, 0.19)
+
+[sub_resource type="StandardMaterial3D" id="SleeveMat"]
+albedo_color = Color(0.16, 0.32, 0.48, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="CuffMat"]
+albedo_color = Color(1, 0.8784314, 0.627451, 1)
+roughness = 0.8
+
+[sub_resource type="SphereMesh" id="FingerMesh"]
+radius = 0.035
+height = 0.07
+
+[node name="HandDetails" type="Node3D"]
+
+[node name="Sleeve" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.18)
+mesh = SubResource("SleeveMesh")
+surface_material_override/0 = SubResource("SleeveMat")
+
+[node name="Cuff" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -0.08)
+mesh = SubResource("SleeveMesh")
+surface_material_override/0 = SubResource("CuffMat")
+
+[node name="FingerA" type="MeshInstance3D" parent="."]
+position = Vector3(-0.04, -0.03, -0.42)
+mesh = SubResource("FingerMesh")
+surface_material_override/0 = SubResource("CuffMat")
+
+[node name="FingerB" type="MeshInstance3D" parent="."]
+position = Vector3(0.04, -0.03, -0.42)
+mesh = SubResource("FingerMesh")
+surface_material_override/0 = SubResource("CuffMat")

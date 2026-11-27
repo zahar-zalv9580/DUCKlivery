@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="DeliveryLevelData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/delivery_level_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+traffic_density = 0.6
+briefing = "Pick up the duck [E] and carry it to the green zone. [LMB] throws it, [M] opens the map."
+traffic_polite = true
+rain_intensity = 0.0
+level_id = "level_1"
+level_name = "JUST A DUCK"
+description = "Tutorial: short walk, almost no hazards."
+destination_id = "FEATHERS_12A"
+player_spawn_id = "Spawn_Factory_Player"
+duck_spawn_id = "Spawn_Factory_Duck"
+factory_id = "Factory"

@@ -1,0 +1,131 @@
+[gd_scene load_steps=12 format=3 uid="uid://mww4dsu4g18m"]
+
+[ext_resource type="Script" path="res://scripts/systems/delivery_destination.gd" id="1_script"]
+
+[sub_resource type="BoxShape3D" id="Shape_zone"]
+size = Vector3(3, 2.5, 3)
+
+[sub_resource type="CylinderMesh" id="Mesh_pad"]
+top_radius = 1.7
+bottom_radius = 1.7
+height = 0.06
+radial_segments = 40
+rings = 1
+
+[sub_resource type="TorusMesh" id="Mesh_ring"]
+inner_radius = 1.45
+outer_radius = 1.8
+rings = 40
+ring_segments = 12
+
+[sub_resource type="CylinderMesh" id="Mesh_beam"]
+top_radius = 0.6
+bottom_radius = 0.6
+height = 3.2
+radial_segments = 24
+rings = 1
+
+[sub_resource type="SphereMesh" id="Mesh_sphere"]
+radius = 1.0
+height = 2.0
+radial_segments = 16
+rings = 8
+
+[sub_resource type="BoxMesh" id="Mesh_beak"]
+size = Vector3(0.22, 0.1, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="Mat_mark"]
+albedo_color = Color(0.4, 1, 0.55, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(0.4, 1, 0.55, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_beam"]
+transparency = 1
+shading_mode = 0
+cull_mode = 2
+albedo_color = Color(0.4, 1, 0.55, 0.14)
+emission_enabled = true
+emission = Color(0.4, 1, 0.55, 1)
+emission_energy_multiplier = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_duck"]
+albedo_color = Color(1, 0.85, 0.15, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_orange"]
+albedo_color = Color(1, 0.5, 0.1, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_eye"]
+albedo_color = Color(0.05, 0.05, 0.08, 1)
+roughness = 1.0
+
+[node name="DeliveryDestination" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Zone" type="Area3D" parent="."]
+collision_layer = 32
+collision_mask = 6
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("Shape_zone")
+
+[node name="Marker" type="Node3D" parent="."]
+
+[node name="Pad" type="MeshInstance3D" parent="Marker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_pad")
+material_override = SubResource("Mat_mark")
+
+[node name="Ring" type="MeshInstance3D" parent="Marker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_ring")
+material_override = SubResource("Mat_mark")
+
+[node name="Beam" type="MeshInstance3D" parent="Marker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_beam")
+material_override = SubResource("Mat_beam")
+
+[node name="Icon" type="Node3D" parent="Marker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+
+[node name="Body" type="MeshInstance3D" parent="Marker/Icon"]
+transform = Transform3D(0.5, 0, 0, 0, 0.42, 0, 0, 0, 0.66, 0, 0, 0)
+mesh = SubResource("Mesh_sphere")
+material_override = SubResource("Mat_duck")
+
+[node name="Head" type="MeshInstance3D" parent="Marker/Icon"]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0.34, 0.42)
+mesh = SubResource("Mesh_sphere")
+material_override = SubResource("Mat_duck")
+
+[node name="Beak" type="MeshInstance3D" parent="Marker/Icon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0.74)
+mesh = SubResource("Mesh_beak")
+material_override = SubResource("Mat_orange")
+
+[node name="EyeL" type="MeshInstance3D" parent="Marker/Icon"]
+transform = Transform3D(0.07, 0, 0, 0, 0.07, 0, 0, 0, 0.07, -0.16, 0.44, 0.58)
+mesh = SubResource("Mesh_sphere")
+material_override = SubResource("Mat_eye")
+
+[node name="EyeR" type="MeshInstance3D" parent="Marker/Icon"]
+transform = Transform3D(0.07, 0, 0, 0, 0.07, 0, 0, 0, 0.07, 0.16, 0.44, 0.58)
+mesh = SubResource("Mesh_sphere")
+material_override = SubResource("Mat_eye")
+
+[node name="Label3D" type="Label3D" parent="Marker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4, 0)
+pixel_size = 0.008
+billboard = 1
+outline_size = 16
+text = "FEATHERS ST. 12A"
+font_size = 64
