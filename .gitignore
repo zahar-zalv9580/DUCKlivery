@@ -1,17 +1,13 @@
-# Godot 4+ specific ignores
-.godot/
-/android/
-
-# Exported builds
-*.exe
-*.pck
-
-# Godot temporary files
+@"
+# Godot cache
 .godot/
 
 # Exported builds
 *.exe
 *.pck
 
-# Godot temporary files
-.godot/
+# Temporary files
+*.tmp
+*.bak
+desktop.ini
+"@ | Set-Content .gitignore
