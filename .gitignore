@@ -1,3 +1,17 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Exported builds
+*.exe
+*.pck
+
+# Godot temporary files
+.godot/
+
+# Exported builds
+*.exe
+*.pck
+
+# Godot temporary files
+.godot/
